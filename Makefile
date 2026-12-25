@@ -15,6 +15,12 @@ $(BUILD_DIR)/boot.bin: $(BOOT_DIR)/boot.asm | $(BUILD_DIR)
 $(BUILD_DIR)/kernel_entry.o: $(BOOT_DIR)/kernel_entry.asm | $(BUILD_DIR)
 	nasm -f elf32 $< -o $@
 
+$(BUILD_DIR)/E820_Memory_map.o: $(BOOT_DIR)/E820_Memory_map.asm | $(BUILD_DIR)
+	nasm -f elf32 $< -o $@
+
+$(BUILD_DIR)/printUint16.asm.o: $(BOOT_DIR)/printUint16.asm.asm | $(BUILD_DIR)
+	nasm -f elf32 $< -o $@
+
 $(BUILD_DIR)/idt_load.o: kernel/cpu/idt_load.asm | $(BUILD_DIR)
 	nasm -f elf32 $< -o $@
 
@@ -29,6 +35,7 @@ $(BUILD_DIR)/kernel/%.o: kernel/%.c
 		-fno-builtin \
 		-Ikernel/libc/include \
 		-Ikernel/cpu/include \
+		-Ikernel/memory/include \
 		-c $< -o $@
 
 $(BUILD_DIR)/kernel.elf: $(BUILD_DIR)/kernel_entry.o $(C_OBJECTS) $(BUILD_DIR)/idt_load.o $(BUILD_DIR)/isr.o linker.ld

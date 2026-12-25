@@ -24,6 +24,22 @@ start:
     jc disk_error
 
     ;---------------------------
+    ; Collect E820 memory map
+    ;---------------------------
+
+    call e820_collect
+    jc e820_error
+
+    mov si, count_msg
+    call print_string
+
+    mov ax, [e820_count]
+    call print_uint16
+
+    mov si, newline_msg
+    call print_string
+
+    ;---------------------------
     ; Enable A20
     ;---------------------------
 
@@ -49,19 +65,16 @@ start:
 
 disk_error:
     mov si, error_msg
+    call print_string
+    jmp halt
 
-.print:
-    lodsb
-    test al, al
-    jz .stop
+.done:
+    ret
 
-    mov ah, 0x0E
-    int 0x10
-    jmp .print
-
-.stop:
+halt:
+    cli
     hlt
-    jmp .stop
+    jmp halt
 
 ;---------------------------
 ; GDT
@@ -120,6 +133,14 @@ dap:
     dw 0x1000
     dq 1
 
-error_msg db 'Disk read failed!', 0
+count_msg      db 'E820 entries: ', 0
+newline_msg    db 13, 10, 0
+error_msg      db 'Disk read failed!', 0
+e820_error_msg db 'E820 collection failed!', 0
+
+; E820 memory map routine
+%include "boot/E820_Memory_map.asm"
+%include "boot/printUint16.asm"
+
 times 510 - ($ - $$) db 0
 dw 0xAA55

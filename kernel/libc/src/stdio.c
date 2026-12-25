@@ -43,10 +43,12 @@ static void itox(unsigned int value, char* buffer)
     const char* hex = "0123456789ABCDEF";
     char temp[32];
     int i = 0;
-
+    int j = 0;
+    buffer[j++] = '0';
+    buffer[j++] = 'x';
     if (value == 0) {
-        buffer[0] = '0';
-        buffer[1] = '\0';
+        buffer[j++] = '0';
+        buffer[j++] = '\0';
         return;
     }
 
@@ -55,7 +57,6 @@ static void itox(unsigned int value, char* buffer)
         value /= 16;
     }
 
-    int j = 0;
     while (i > 0)
         buffer[j++] = temp[--i];
 

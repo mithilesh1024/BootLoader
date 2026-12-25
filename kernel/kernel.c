@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "vga.h"
 #include "idt.h"
+#include "e820.h"
 
 void kernel_main(void) {
     terminal_initialize();
@@ -10,6 +11,8 @@ void kernel_main(void) {
 
     idt_init();
     printf("IDT initialized!\n");
+
+    e820_print_map();
 
     while(1) {
         __asm__ volatile("hlt");
