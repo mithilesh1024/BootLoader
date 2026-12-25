@@ -51,6 +51,12 @@ $(BUILD_DIR)/os.img: $(BUILD_DIR)/boot.bin $(BUILD_DIR)/kernel.bin
 run: $(BUILD_DIR)/os.img
 	qemu-system-i386 -drive format=raw,file=$(BUILD_DIR)/os.img,if=ide -m 32M
 
+run_with_copy: $(BUILD_DIR)/os.img
+	qemu-system-i386 -drive format=raw,file=$(BUILD_DIR)/os.img,if=ide -m 32M -display curses
+
+objdump: $(BUILD_DIR)/kernel.elf
+	i686-linux-gnu-objdump -d build/kernel.elf | code -r -
+
 clean:
 	rm -rf $(BUILD_DIR)
 
