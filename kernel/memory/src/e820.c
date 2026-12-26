@@ -1,10 +1,11 @@
 #include "e820.h"
 #include "stdio.h"
 
+uint64_t maxMemory = 0;
+
 void e820_print_map(void)
 {
     volatile uint16_t *count_ptr = (volatile uint16_t *)E820_COUNT_ADDR;
-
     struct e820_entry *entries = (struct e820_entry *)E820_BUFFER_ADDR;
 
     uint16_t count = *count_ptr;
@@ -25,4 +26,11 @@ void e820_print_map(void)
                 entries[i].type,
                 entries[i].attributes);
     }
+}
+
+uint16_t getE820EntryCount(void)
+{
+    volatile uint16_t *count_ptr = (volatile uint16_t *)E820_COUNT_ADDR;
+
+    return *count_ptr;
 }

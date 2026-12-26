@@ -16,6 +16,9 @@ struct e820_entry {
     uint32_t attributes;
 } __attribute__((packed));
 
+#define E820_ENTRIES ((struct e820_entry *)E820_BUFFER_ADDR)
+
 void e820_print_map(void);
+uint16_t getE820EntryCount(void);
 
 #endif
